@@ -1,0 +1,1236 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=DM+Sans:wght@300;400;500&family=Great+Vibes&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&display=swap');
+
+/* ==========================================
+   VINTAGE KOREAN LOVE LETTER
+   Antique diary / old romance / film
+========================================== */
+
+:root {
+  --paper: #f3e8d8;
+  --paper-light: #fbf5ec;
+  --paper-dark: #ddc8af;
+
+  --ink: #574637;
+  --ink-light: #8b755f;
+
+  --rose: #a57472;
+  --rose-dark: #79434a;
+  --wine: #713c45;
+
+  --gold: #b59a75;
+}
+
+/* ==========================================
+   GLOBAL FIX — REMOVE BLACK BACKGROUND
+========================================== */
+
+html,
+body,
+#root {
+  margin: 0;
+  width: 100%;
+  min-height: 100%;
+  background: #efe2d0 !important;
+}
+
+body {
+  overflow-x: hidden;
+}
+
+#root {
+  min-height: 100vh;
+}
+
+/* ==========================================
+   MAIN SCREEN
+========================================== */
+
+.letter-screen {
+  position: relative;
+  width: 100%;
+  min-height: 100vh;
+  overflow: hidden;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+
+  background:
+    radial-gradient(
+      ellipse at 20% 15%,
+      rgba(255, 249, 240, 0.95),
+      transparent 42%
+    ),
+    radial-gradient(
+      ellipse at 80% 85%,
+      rgba(177, 139, 109, 0.17),
+      transparent 45%
+    ),
+    linear-gradient(
+      135deg,
+      #eee0cd 0%,
+      #f6eee2 45%,
+      #e8d5c0 100%
+    );
+
+  color: var(--ink);
+}
+
+/* Aged vignette */
+
+.letter-screen::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 10;
+
+  background:
+    radial-gradient(
+      ellipse at center,
+      transparent 55%,
+      rgba(115, 77, 52, 0.09) 100%
+    );
+
+  mix-blend-mode: multiply;
+}
+
+/* Film grain */
+
+.letter-screen::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 11;
+  pointer-events: none;
+
+  opacity: 0.12;
+
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='.4'/%3E%3C/svg%3E");
+}
+
+/* ==========================================
+   LIGHT GLOWS
+========================================== */
+
+.letter-glow {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(100px);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.glow-one {
+  width: 450px;
+  height: 450px;
+  background: rgba(255, 244, 226, 0.8);
+  top: -180px;
+  left: -150px;
+}
+
+.glow-two {
+  width: 400px;
+  height: 400px;
+  background: rgba(192, 142, 123, 0.15);
+  bottom: -150px;
+  right: -100px;
+}
+
+/* ==========================================
+   PARTICLES
+========================================== */
+
+.letter-particles {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.letter-particles span {
+  position: absolute;
+  top: 100%;
+
+  font-family: Georgia, serif;
+  color: #a77970;
+
+  opacity: 0.28;
+
+  animation: vintageParticle linear infinite;
+}
+
+@keyframes vintageParticle {
+  0% {
+    transform: translateY(0) rotate(0deg);
+    opacity: 0;
+  }
+
+  15% {
+    opacity: 0.3;
+  }
+
+  75% {
+    opacity: 0.25;
+  }
+
+  100% {
+    transform: translateY(-115vh) rotate(100deg);
+    opacity: 0;
+  }
+}
+
+/* ==========================================
+   BACK BUTTON
+========================================== */
+
+.letter-back-button {
+  position: absolute;
+  top: 30px;
+  left: 35px;
+  z-index: 20;
+
+  display: flex;
+  align-items: center;
+  gap: 10px;
+
+  padding: 12px 20px;
+
+  border: 1px solid rgba(123, 91, 70, 0.23);
+  border-radius: 50px;
+
+  background: rgba(249, 241, 230, 0.65);
+  backdrop-filter: blur(8px);
+
+  color: #795e4a;
+
+  font-family: "DM Sans", sans-serif;
+  font-size: 12px;
+  letter-spacing: 0.5px;
+
+  cursor: pointer;
+
+  transition:
+    background 0.35s,
+    box-shadow 0.35s;
+}
+
+.letter-back-button:hover {
+  background: #e9d8c4;
+  box-shadow: 0 5px 15px rgba(99, 73, 52, 0.08);
+}
+
+/* ==========================================
+   HEADING
+========================================== */
+
+.letter-heading {
+  position: relative;
+  z-index: 2;
+
+  width: 100%;
+  text-align: center;
+
+  padding: 130px 20px 25px;
+
+  box-sizing: border-box;
+}
+
+.letter-heading-decoration {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+
+  color: #a38870;
+
+  font-family: "DM Sans", sans-serif;
+  font-size: 10px;
+  font-weight: 400;
+
+  letter-spacing: 5px;
+  text-transform: uppercase;
+
+  margin-bottom: 26px;
+}
+
+.letter-heading-decoration svg {
+  color: #b18c73;
+}
+
+.letter-heading h1 {
+  margin: 0;
+
+  font-family: "Playfair Display", serif;
+  font-size: clamp(42px, 6vw, 76px);
+  font-weight: 400;
+
+  letter-spacing: -1.5px;
+  line-height: 1.2;
+
+  color: #58483a;
+}
+
+.letter-heading h1 span {
+  color: #976d66;
+  font-style: italic;
+}
+
+.letter-heading > p {
+  margin-top: 20px;
+
+  font-family: "Cormorant Garamond", serif;
+  font-size: 21px;
+  font-style: italic;
+
+  letter-spacing: 0.7px;
+
+  color: #957e67;
+}
+
+/* ==========================================
+   ENVELOPE STAGE
+========================================== */
+
+.envelope-stage {
+  position: relative;
+  z-index: 3;
+
+  width: 100%;
+  min-height: 480px;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
+  padding: 20px 20px 65px;
+
+  box-sizing: border-box;
+}
+
+/* ==========================================
+   ENVELOPE WRAPPER
+========================================== */
+
+.envelope-wrapper {
+  position: relative;
+
+  width: min(430px, 86vw);
+  height: 285px;
+
+  perspective: 1200px;
+
+  margin: 35px auto 20px;
+
+  filter: drop-shadow(0 24px 25px rgba(103, 76, 54, 0.15));
+}
+
+/* Envelope base */
+
+.envelope-body {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+
+  overflow: hidden;
+
+  background:
+    radial-gradient(
+      ellipse at 20% 20%,
+      rgba(255, 249, 235, 0.35),
+      transparent 55%
+    ),
+    linear-gradient(
+      145deg,
+      #e5d0b5,
+      #d7bea0
+    );
+
+  border: 1px solid rgba(133, 95, 66, 0.2);
+}
+
+/* Left fold */
+
+.envelope-left-fold {
+  position: absolute;
+  inset: 0;
+
+  background: linear-gradient(
+    135deg,
+    transparent 49.5%,
+    rgba(129, 93, 66, 0.14) 50%,
+    transparent 50.5%
+  );
+}
+
+/* Right fold */
+
+.envelope-right-fold {
+  position: absolute;
+  inset: 0;
+
+  background: linear-gradient(
+    215deg,
+    transparent 49.5%,
+    rgba(129, 93, 66, 0.14) 50%,
+    transparent 50.5%
+  );
+}
+
+/* Bottom fold */
+
+.envelope-bottom-fold {
+  position: absolute;
+  inset: 0;
+
+  background: linear-gradient(
+    0deg,
+    rgba(132, 94, 65, 0.12),
+    transparent 45%
+  );
+
+  clip-path: polygon(
+    0 100%,
+    50% 48%,
+    100% 100%
+  );
+}
+
+/* ==========================================
+   ENVELOPE FLAP
+========================================== */
+
+.envelope-flap {
+  position: absolute;
+  inset: 0;
+
+  z-index: 5;
+
+  background:
+    linear-gradient(
+      160deg,
+      #ead9c1,
+      #dfc7aa
+    );
+
+  border: 1px solid rgba(135, 97, 68, 0.15);
+
+  clip-path: polygon(
+    0 0,
+    100% 0,
+    50% 60%
+  );
+
+  transform-origin: top center;
+
+  backface-visibility: visible;
+}
+
+/* ==========================================
+   LETTER PREVIEW INSIDE ENVELOPE
+========================================== */
+
+.envelope-paper-preview {
+  position: absolute;
+
+  width: 82%;
+  height: 245px;
+
+  left: 9%;
+  top: 15px;
+
+  z-index: 2;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
+  background:
+    linear-gradient(
+      135deg,
+      #faf3e6,
+      #efe1ce
+    );
+
+  border: 1px solid rgba(133, 100, 70, 0.15);
+
+  color: #8b7159;
+
+  box-shadow: 0 4px 12px rgba(94, 67, 48, 0.1);
+}
+
+.preview-heart {
+  font-family: "Great Vibes", cursive;
+  font-size: 48px;
+
+  color: #9b6b69;
+}
+
+.envelope-paper-preview p {
+  font-family: "Cormorant Garamond", serif;
+  font-size: 18px;
+  font-style: italic;
+
+  color: #907761;
+}
+
+/* ==========================================
+   ENVELOPE NAME
+========================================== */
+
+.envelope-name {
+  position: absolute;
+  z-index: 7;
+
+  top: 35%;
+  left: 0;
+
+  width: 100%;
+
+  text-align: center;
+
+  color: #76564a;
+}
+
+.envelope-name > span:first-child {
+  display: block;
+
+  font-family: "Cormorant Garamond", serif;
+  font-style: italic;
+  font-size: 16px;
+
+  letter-spacing: 2px;
+}
+
+.envelope-name h2 {
+  margin: 3px 0;
+
+  font-family: "Great Vibes", cursive;
+  font-weight: 400;
+
+  font-size: 53px;
+  line-height: 1.1;
+
+  color: #79534b;
+}
+
+.name-heart {
+  font-size: 20px;
+  color: #9a6b68;
+}
+
+/* ==========================================
+   WAX SEAL
+========================================== */
+
+.envelope-seal {
+  position: absolute;
+
+  left: 50%;
+  top: 67%;
+
+  z-index: 8;
+
+  transform: translate(-50%, -50%);
+
+  width: 65px;
+  height: 65px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border-radius: 50%;
+
+  color: #f1d9cb;
+
+  font-family: Georgia, serif;
+  font-size: 27px;
+
+  background:
+    radial-gradient(
+      circle at 28% 25%,
+      #a36164,
+      transparent 40%
+    ),
+    linear-gradient(
+      140deg,
+      #854650,
+      #71343e,
+      #592b36
+    );
+
+  border: 3px solid rgba(105, 46, 56, 0.25);
+
+  box-shadow:
+    0 5px 10px rgba(85, 41, 45, 0.25),
+    inset 0 2px 4px rgba(255, 224, 205, 0.2);
+}
+
+/* Open state */
+
+.envelope-opened .envelope-flap {
+  pointer-events: none;
+}
+
+/* ==========================================
+   OPEN LETTER BUTTON
+========================================== */
+
+.open-letter-button {
+  position: relative;
+  z-index: 5;
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+
+  margin-top: 28px;
+
+  padding: 16px 35px;
+
+  border: 1px solid rgba(116, 75, 67, 0.2);
+  border-radius: 3px;
+
+  background: #78534b;
+
+  color: #f5e9db;
+
+  font-family: "DM Sans", sans-serif;
+  font-size: 10px;
+  font-weight: 400;
+
+  letter-spacing: 3px;
+  text-transform: uppercase;
+
+  cursor: pointer;
+
+  box-shadow: 0 8px 20px rgba(91, 62, 48, 0.15);
+
+  transition: all 0.4s ease;
+}
+
+.open-letter-button:hover {
+  background: #65423e;
+  box-shadow: 0 12px 24px rgba(91, 62, 48, 0.2);
+}
+
+.open-letter-button svg {
+  color: #d9b8b1;
+}
+
+/* ==========================================
+   ACTUAL LETTER
+========================================== */
+
+.actual-letter {
+  position: relative;
+
+  width: 100%;
+  display: flex;
+  justify-content: center;
+
+  margin-top: 30px;
+  padding-bottom: 30px;
+}
+
+.actual-letter-inner {
+  position: relative;
+
+  width: min(720px, 92vw);
+
+  padding: 75px 85px;
+
+  box-sizing: border-box;
+
+  background:
+    radial-gradient(
+      ellipse at 0% 0%,
+      rgba(167, 122, 88, 0.08),
+      transparent 40%
+    ),
+    radial-gradient(
+      ellipse at 100% 100%,
+      rgba(167, 122, 88, 0.10),
+      transparent 45%
+    ),
+    linear-gradient(
+      135deg,
+      #faf2e5,
+      #f0e3d1,
+      #f8efdf
+    );
+
+  border: 1px solid rgba(130, 101, 74, 0.2);
+
+  box-shadow:
+    0 30px 70px rgba(96, 68, 48, 0.13),
+    0 5px 20px rgba(96, 68, 48, 0.06);
+
+  color: var(--ink);
+}
+
+/* Inner vintage border */
+
+.actual-letter-inner::before {
+  content: "";
+
+  position: absolute;
+  inset: 16px;
+
+  border: 1px solid rgba(156, 123, 91, 0.2);
+
+  pointer-events: none;
+}
+
+/* Aged paper texture */
+
+.actual-letter-inner::after {
+  content: "";
+
+  position: absolute;
+  inset: 0;
+
+  pointer-events: none;
+
+  opacity: 0.15;
+
+  background-image:
+    repeating-linear-gradient(
+      0deg,
+      transparent 0px,
+      transparent 3px,
+      rgba(120, 89, 63, 0.06) 4px
+    );
+}
+
+/* ==========================================
+   TOP DECORATION
+========================================== */
+
+.letter-top-decoration {
+  position: relative;
+  z-index: 2;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+
+  margin-bottom: 35px;
+
+  color: #9d7d65;
+}
+
+.letter-top-decoration > span:first-child,
+.letter-top-decoration > span:last-child {
+  font-size: 24px;
+  color: #a97d70;
+}
+
+.letter-date {
+  font-family: "DM Sans", sans-serif;
+  font-size: 9px;
+
+  letter-spacing: 3px;
+  text-transform: uppercase;
+
+  color: #9a8169;
+}
+
+/* ==========================================
+   DIVIDER
+========================================== */
+
+.letter-divider {
+  position: relative;
+  z-index: 2;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 15px;
+
+  margin: 0 auto 35px;
+
+  color: #a77d73;
+  font-size: 17px;
+}
+
+.letter-divider span {
+  width: 70px;
+  height: 1px;
+
+  background: linear-gradient(
+    90deg,
+    transparent,
+    #b89b7d,
+    transparent
+  );
+}
+
+/* ==========================================
+   TYPEWRITER TEXT
+========================================== */
+
+.letter-typed-text {
+  position: relative;
+  z-index: 2;
+
+  font-family: "Cormorant Garamond", serif;
+  font-size: 23px;
+  font-weight: 400;
+
+  line-height: 2.15;
+  letter-spacing: 0.2px;
+
+  color: #62513e;
+
+  white-space: pre-wrap;
+  overflow-wrap: break-word;
+}
+
+/* Cursor */
+
+.typing-cursor {
+  display: inline-block;
+
+  color: #9c7167;
+
+  margin-left: 2px;
+
+  animation: vintageBlink 0.8s step-end infinite;
+}
+
+@keyframes vintageBlink {
+  50% {
+    opacity: 0;
+  }
+}
+
+/* ==========================================
+   ENDING HEART
+========================================== */
+
+.letter-ending-heart {
+  position: relative;
+  z-index: 2;
+
+  text-align: center;
+
+  margin-top: 45px;
+  padding-top: 30px;
+
+  border-top: 1px solid rgba(160, 126, 95, 0.18);
+
+  color: #93625f;
+}
+
+.letter-ending-heart > span {
+  display: inline-block;
+
+  color: #92565c;
+
+  font-size: 30px;
+}
+
+.letter-ending-heart p {
+  margin-top: 16px;
+
+  font-family: "Great Vibes", cursive;
+  font-size: 40px;
+
+  color: #936b65;
+}
+
+/* ==========================================
+   FOOTER
+========================================== */
+
+.letter-footer {
+  position: relative;
+  z-index: 2;
+
+  width: 100%;
+  box-sizing: border-box;
+
+  text-align: center;
+
+  padding: 35px 20px 55px;
+
+  font-family: "DM Sans", sans-serif;
+  font-size: 9px;
+
+  letter-spacing: 4px;
+
+  color: #a28a71;
+}
+
+/* ==========================================
+   MOBILE RESPONSIVE
+========================================== */
+
+@media (max-width: 768px) {
+
+  .letter-back-button {
+    top: 20px;
+    left: 20px;
+
+    padding: 10px 15px;
+    font-size: 11px;
+  }
+
+  .letter-heading {
+    padding-top: 115px;
+    padding-bottom: 15px;
+  }
+
+  .letter-heading-decoration {
+    font-size: 8px;
+    letter-spacing: 3px;
+    gap: 8px;
+  }
+
+  .letter-heading h1 {
+    font-size: 45px;
+  }
+
+  .letter-heading > p {
+    font-size: 17px;
+  }
+
+  .envelope-stage {
+    min-height: 390px;
+    padding-bottom: 45px;
+  }
+
+  .envelope-wrapper {
+    width: min(360px, 88vw);
+    height: 235px;
+    margin-top: 25px;
+  }
+
+  .envelope-paper-preview {
+    height: 200px;
+  }
+
+  .envelope-name h2 {
+    font-size: 43px;
+  }
+
+  .envelope-seal {
+    width: 55px;
+    height: 55px;
+    font-size: 23px;
+  }
+
+  .open-letter-button {
+    padding: 14px 25px;
+    font-size: 9px;
+    letter-spacing: 2px;
+  }
+
+  .actual-letter-inner {
+    width: 95vw;
+    padding: 55px 35px;
+  }
+
+  .actual-letter-inner::before {
+    inset: 10px;
+  }
+
+  .letter-date {
+    font-size: 8px;
+    letter-spacing: 2px;
+  }
+
+  .letter-typed-text {
+    font-size: 19px;
+    line-height: 2;
+  }
+
+  .letter-ending-heart p {
+    font-size: 34px;
+  }
+
+  .letter-footer {
+    font-size: 8px;
+    letter-spacing: 2px;
+    padding-bottom: 35px;
+  }
+}
+
+@media (max-width: 420px) {
+
+  .letter-heading h1 {
+    font-size: 38px;
+  }
+
+  .letter-heading-decoration {
+    letter-spacing: 2px;
+  }
+
+  .envelope-wrapper {
+    width: 88vw;
+    height: 215px;
+  }
+
+  .envelope-name h2 {
+    font-size: 37px;
+  }
+
+  .actual-letter-inner {
+    padding: 45px 26px;
+  }
+
+  .letter-typed-text {
+    font-size: 18px;
+  }
+
+  .letter-top-decoration {
+    gap: 10px;
+  }
+}
+
+/* ==========================================
+   ROMANTIC ROSE & BOTANICAL BEAUTIFICATION
+========================================== */
+
+/* Soft rose light around the whole screen */
+
+.letter-screen {
+  background:
+    radial-gradient(
+      ellipse at 0% 15%,
+      rgba(191, 125, 123, 0.20),
+      transparent 34%
+    ),
+    radial-gradient(
+      ellipse at 100% 20%,
+      rgba(213, 166, 151, 0.25),
+      transparent 35%
+    ),
+    radial-gradient(
+      ellipse at 0% 100%,
+      rgba(176, 121, 106, 0.16),
+      transparent 40%
+    ),
+    radial-gradient(
+      ellipse at 100% 100%,
+      rgba(197, 149, 132, 0.18),
+      transparent 38%
+    ),
+    linear-gradient(
+      135deg,
+      #eee0cd,
+      #f8f0e5,
+      #ead7c1
+    );
+}
+
+/* Rose glow behind envelope */
+
+.glow-one {
+  width: 520px;
+  height: 520px;
+  background: rgba(221, 167, 157, 0.26);
+  filter: blur(110px);
+}
+
+.glow-two {
+  width: 450px;
+  height: 450px;
+  background: rgba(155, 102, 110, 0.15);
+  filter: blur(120px);
+}
+
+/* Rose particles */
+
+.letter-particles span {
+  color: #a66f6c;
+  text-shadow:
+    0 0 8px rgba(188, 125, 117, 0.2),
+    0 0 18px rgba(188, 125, 117, 0.08);
+}
+
+/* Floral decoration around heading */
+
+.letter-heading {
+  position: relative;
+}
+
+.letter-heading::before {
+  content: "❀";
+  position: absolute;
+
+  top: 115px;
+  left: 9%;
+
+  color: #b48278;
+  opacity: 0.5;
+
+  font-size: 45px;
+
+  transform: rotate(-22deg);
+
+  animation: flowerSway 6s ease-in-out infinite;
+}
+
+.letter-heading::after {
+  content: "✿";
+  position: absolute;
+
+  top: 165px;
+  right: 10%;
+
+  color: #a97a72;
+  opacity: 0.42;
+
+  font-size: 37px;
+
+  transform: rotate(20deg);
+
+  animation: flowerSway 7s ease-in-out infinite reverse;
+}
+
+@keyframes flowerSway {
+  0%, 100% {
+    transform: rotate(-12deg) translateY(0);
+  }
+
+  50% {
+    transform: rotate(10deg) translateY(-8px);
+  }
+}
+
+/* Rose decorations around letter */
+
+.actual-letter-inner {
+  overflow: visible;
+
+  box-shadow:
+    0 30px 70px rgba(96, 68, 48, 0.13),
+    0 5px 20px rgba(96, 68, 48, 0.06),
+    0 0 60px rgba(188, 132, 117, 0.07);
+}
+
+/* Pressed rose corner decorations */
+
+.actual-letter-inner {
+  background-image:
+    radial-gradient(
+      circle at 5% 5%,
+      rgba(178, 116, 105, 0.13),
+      transparent 18%
+    ),
+    radial-gradient(
+      circle at 95% 5%,
+      rgba(178, 116, 105, 0.12),
+      transparent 18%
+    ),
+    radial-gradient(
+      circle at 5% 95%,
+      rgba(178, 116, 105, 0.10),
+      transparent 18%
+    ),
+    radial-gradient(
+      circle at 95% 95%,
+      rgba(178, 116, 105, 0.12),
+      transparent 18%
+    ),
+    linear-gradient(
+      135deg,
+      #faf2e5,
+      #f0e3d1,
+      #f8efdf
+    );
+}
+
+/* Rose-colored letter divider */
+
+.letter-divider {
+  color: #a76f6b;
+}
+
+.letter-divider span {
+  background: linear-gradient(
+    90deg,
+    transparent,
+    #bd9486,
+    transparent
+  );
+}
+
+/* Vintage rose heart */
+
+.letter-ending-heart > span {
+  color: #995e63;
+
+  filter:
+    drop-shadow(0 0 8px rgba(175, 112, 112, 0.2));
+}
+
+/* Open button glow */
+
+.open-letter-button {
+  box-shadow:
+    0 8px 20px rgba(91, 62, 48, 0.15),
+    0 0 20px rgba(177, 112, 108, 0.08);
+}
+
+.open-letter-button:hover {
+  box-shadow:
+    0 12px 28px rgba(91, 62, 48, 0.2),
+    0 0 30px rgba(177, 112, 108, 0.16);
+}
+
+/* Mobile decorations */
+
+@media (max-width: 768px) {
+  .letter-heading::before {
+    left: 3%;
+    top: 115px;
+    font-size: 30px;
+  }
+
+  .letter-heading::after {
+    right: 3%;
+    top: 165px;
+    font-size: 28px;
+  }
+}
+
+
+
+
+
+.letter-screen {
+  isolation: isolate;
+}
+
+.envelope-wrapper {
+  transition: filter 0.8s ease;
+}
+
+.envelope-wrapper:hover {
+  filter: drop-shadow(0 28px 35px rgba(130, 77, 65, 0.22));
+}
+
+.actual-letter {
+  animation: letterReveal 1.2s ease both;
+}
+
+@keyframes letterReveal {
+  from {
+    filter: blur(3px);
+  }
+
+  to {
+    filter: blur(0);
+  }
+}

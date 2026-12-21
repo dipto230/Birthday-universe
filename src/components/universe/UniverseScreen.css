@@ -1,0 +1,1239 @@
+
+/* ==========================================
+   KOREAN ROMANTIC UNIVERSE
+   Pastel Pink · Cherry Blossom · Pinterest
+========================================== */
+
+@import url("https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&display=swap");
+
+/* Main screen */
+
+.universe-screen.korean-theme {
+  position: relative;
+  min-height: 100svh;
+  overflow: hidden;
+  isolation: isolate;
+  padding: 125px 7% 45px;
+
+  color: #66374a;
+
+  background: #f9e3e8;
+}
+
+/* Background */
+
+.korean-theme .universe-bg {
+  position: absolute;
+  inset: 0;
+  z-index: -10;
+
+  background:
+    radial-gradient(
+      ellipse at 50% 20%,
+      #fff4f5 0%,
+      #fbe5e9 35%,
+      #f4cdd8 72%,
+      #efbdcb 100%
+    );
+}
+
+/* Soft lighting */
+
+.korean-theme .universe-soft-light {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(90px);
+  pointer-events: none;
+  z-index: -5;
+}
+
+.korean-theme .light-one {
+  width: 500px;
+  height: 500px;
+  top: -180px;
+  left: -130px;
+  background: rgba(255, 255, 255, 0.55);
+}
+
+.korean-theme .light-two {
+  width: 500px;
+  height: 500px;
+  bottom: -200px;
+  right: -150px;
+  background: rgba(230, 139, 171, 0.25);
+}
+
+.korean-theme .light-three {
+  width: 350px;
+  height: 350px;
+  top: 40%;
+  left: 45%;
+  background: rgba(255, 255, 255, 0.2);
+}
+
+/* Grain texture */
+
+.korean-theme .universe-grain {
+  position: absolute;
+  inset: 0;
+  z-index: -4;
+  opacity: 0.14;
+  pointer-events: none;
+
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.3'/%3E%3C/svg%3E");
+}
+
+/* ==========================================
+   CLOUDS
+========================================== */
+
+.korean-theme .korean-cloud {
+  position: absolute;
+  z-index: -2;
+  pointer-events: none;
+  filter: blur(1px);
+  opacity: 0.72;
+}
+
+.korean-theme .korean-cloud span {
+  position: absolute;
+  display: block;
+  border-radius: 50%;
+  background: rgba(255, 252, 253, 0.88);
+}
+
+.korean-theme .cloud-one {
+  width: 240px;
+  height: 90px;
+  top: 8%;
+  right: -45px;
+  animation: cloudFloat 18s ease-in-out infinite;
+}
+
+.korean-theme .cloud-one span:nth-child(1) {
+  width: 100px;
+  height: 100px;
+  left: 30px;
+  bottom: 5px;
+}
+
+.korean-theme .cloud-one span:nth-child(2) {
+  width: 115px;
+  height: 115px;
+  left: 90px;
+  bottom: 5px;
+}
+
+.korean-theme .cloud-one span:nth-child(3) {
+  width: 90px;
+  height: 90px;
+  left: 155px;
+  bottom: 0;
+}
+
+.korean-theme .cloud-one span:nth-child(4) {
+  width: 170px;
+  height: 55px;
+  bottom: 0;
+  left: 35px;
+}
+
+.korean-theme .cloud-two {
+  width: 210px;
+  height: 85px;
+  left: -60px;
+  top: 38%;
+  opacity: 0.48;
+  animation: cloudFloat 23s ease-in-out infinite reverse;
+}
+
+.korean-theme .cloud-two span:nth-child(1) {
+  width: 90px;
+  height: 90px;
+  left: 25px;
+  bottom: 0;
+}
+
+.korean-theme .cloud-two span:nth-child(2) {
+  width: 110px;
+  height: 110px;
+  left: 75px;
+  bottom: 0;
+}
+
+.korean-theme .cloud-two span:nth-child(3) {
+  width: 85px;
+  height: 85px;
+  left: 140px;
+  bottom: 0;
+}
+
+.korean-theme .cloud-two span:nth-child(4) {
+  width: 180px;
+  height: 45px;
+  left: 25px;
+  bottom: 0;
+}
+
+.korean-theme .cloud-three {
+  width: 180px;
+  height: 70px;
+  bottom: 8%;
+  right: 5%;
+  opacity: 0.4;
+}
+
+.korean-theme .cloud-three span:nth-child(1) {
+  width: 75px;
+  height: 75px;
+  left: 25px;
+  bottom: 0;
+}
+
+.korean-theme .cloud-three span:nth-child(2) {
+  width: 95px;
+  height: 95px;
+  left: 80px;
+  bottom: 0;
+}
+
+.korean-theme .cloud-three span:nth-child(3) {
+  width: 140px;
+  height: 45px;
+  left: 35px;
+  bottom: 0;
+}
+
+@keyframes cloudFloat {
+  0%, 100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-12px);
+  }
+}
+
+/* ==========================================
+   CHERRY BLOSSOM PETALS
+========================================== */
+
+.korean-theme .universe-petals {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  z-index: -1;
+  pointer-events: none;
+}
+
+.korean-theme .floating-petal {
+  position: absolute;
+  top: -30px;
+
+  background: linear-gradient(
+    145deg,
+    #fff0f4,
+    #f4a9c0 65%,
+    #df7e9e
+  );
+
+  border-radius: 80% 10% 80% 10%;
+  opacity: 0.6;
+
+  animation-name: petalFall;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+}
+
+@keyframes petalFall {
+  0% {
+    transform: translate3d(0, -5vh, 0) rotate(0deg);
+    opacity: 0;
+  }
+
+  10% {
+    opacity: 0.65;
+  }
+
+  50% {
+    transform: translate3d(50px, 50vh, 0) rotate(200deg);
+  }
+
+  90% {
+    opacity: 0.45;
+  }
+
+  100% {
+    transform: translate3d(-30px, 110vh, 0) rotate(450deg);
+    opacity: 0;
+  }
+}
+
+/* ==========================================
+   FLOATING HEARTS
+========================================== */
+
+.korean-theme .universe-floating-hearts {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.korean-theme .floating-heart {
+  position: absolute;
+  bottom: -40px;
+  color: #d98da8;
+  opacity: 0;
+
+  animation: heartFloat linear infinite;
+
+  text-shadow: 0 4px 15px rgba(185, 92, 130, 0.15);
+}
+
+@keyframes heartFloat {
+  0% {
+    transform: translateY(0) rotate(-10deg);
+    opacity: 0;
+  }
+
+  15% {
+    opacity: 0.25;
+  }
+
+  80% {
+    opacity: 0.15;
+  }
+
+  100% {
+    transform: translateY(-110vh) rotate(15deg);
+    opacity: 0;
+  }
+}
+
+/* ==========================================
+   CORNER FLOWERS
+========================================== */
+
+.korean-theme .corner-flower {
+  position: absolute;
+  color: rgba(189, 83, 119, 0.22);
+  pointer-events: none;
+  z-index: -1;
+  line-height: 1;
+}
+
+.korean-theme .corner-flower-left {
+  left: -25px;
+  bottom: -28px;
+  font-size: 180px;
+  transform: rotate(-20deg);
+}
+
+.korean-theme .corner-flower-right {
+  right: -20px;
+  top: -15px;
+  font-size: 150px;
+  transform: rotate(20deg);
+}
+
+/* ==========================================
+   HEADER
+========================================== */
+
+.korean-theme .universe-header {
+  position: absolute;
+  top: 32px;
+  left: 7%;
+  right: 7%;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.korean-theme .universe-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+
+  color: #9d526d;
+}
+
+.korean-theme .universe-brand-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 32px;
+  height: 32px;
+
+  border-radius: 50%;
+  color: #b55777;
+  background: rgba(255, 255, 255, 0.45);
+  border: 1px solid rgba(190, 115, 145, 0.16);
+}
+
+.korean-theme .universe-brand-text {
+  font-size: 9px;
+  letter-spacing: 3px;
+  font-weight: 600;
+}
+
+.korean-theme .universe-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+
+  padding: 11px 17px;
+
+  border-radius: 50px;
+  border: 1px solid rgba(157, 78, 107, 0.2);
+
+  background: rgba(255, 255, 255, 0.42);
+  backdrop-filter: blur(12px);
+
+  color: #9e526d;
+  font-family: "DM Sans", sans-serif;
+  font-size: 11px;
+
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.korean-theme .universe-back:hover {
+  background: rgba(255, 255, 255, 0.75);
+  border-color: rgba(157, 78, 107, 0.35);
+  box-shadow: 0 5px 20px rgba(157, 78, 107, 0.1);
+}
+
+/* ==========================================
+   INTRO
+========================================== */
+
+.korean-theme .universe-intro {
+  position: relative;
+  max-width: 750px;
+  margin: 0 auto 65px;
+  text-align: center;
+}
+
+.korean-theme .intro-decoration {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 13px;
+
+  margin-bottom: 22px;
+  color: #bd7993;
+}
+
+.korean-theme .intro-line {
+  width: 45px;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(190, 117, 148, 0.5),
+    transparent
+  );
+}
+
+.korean-theme .universe-eyebrow {
+  margin-bottom: 20px;
+
+  color: #a65d78;
+  font-family: "DM Sans", sans-serif;
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 4px;
+}
+
+.korean-theme .universe-intro h1 {
+  color: #593447;
+
+  font-family: "Playfair Display", serif;
+  font-size: clamp(48px, 6.5vw, 82px);
+  font-weight: 400;
+  line-height: 1.12;
+  letter-spacing: -1.8px;
+}
+
+.korean-theme .universe-title-highlight {
+  color: #b65c7d;
+  font-style: italic;
+  text-shadow: 0 5px 25px rgba(196, 111, 148, 0.12);
+}
+
+.korean-theme .universe-description {
+  margin-top: 25px;
+
+  color: #936579;
+  font-family: "DM Sans", sans-serif;
+  font-size: 13px;
+  font-weight: 300;
+  line-height: 2;
+}
+
+.korean-theme .intro-bottom-sparkle {
+  margin-top: 22px;
+  color: #c77e9a;
+  font-size: 22px;
+}
+
+/* ==========================================
+   PORTAL GRID
+========================================== */
+
+.korean-theme .portal-grid {
+  position: relative;
+  z-index: 2;
+
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 18px;
+
+  width: 100%;
+  max-width: 1080px;
+  margin: 0 auto;
+}
+
+/* Cards */
+
+.korean-theme .portal-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  text-align: left;
+
+  min-height: 255px;
+  padding: 25px 22px;
+
+  overflow: hidden;
+
+  border-radius: 24px;
+  border: 1px solid rgba(177, 111, 140, 0.2);
+
+  background: linear-gradient(
+    145deg,
+    rgba(255, 252, 253, 0.72),
+    rgba(255, 242, 246, 0.42)
+  );
+
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+
+  color: #633a4e;
+
+  box-shadow:
+    0 8px 28px rgba(164, 95, 126, 0.07),
+    inset 0 1px 0 rgba(255, 255, 255, 0.7);
+
+  cursor: pointer;
+
+  transition:
+    border-color 0.35s,
+    background 0.35s,
+    box-shadow 0.35s;
+}
+
+.korean-theme .portal-card:hover {
+  background: linear-gradient(
+    145deg,
+    rgba(255, 255, 255, 0.88),
+    rgba(255, 241, 246, 0.65)
+  );
+
+  border-color: rgba(187, 107, 144, 0.38);
+
+  box-shadow:
+    0 18px 45px rgba(169, 93, 131, 0.14),
+    inset 0 1px 0 rgba(255, 255, 255, 0.9);
+}
+
+/* Shine effect */
+
+.korean-theme .portal-card-shine {
+  position: absolute;
+  top: 0;
+  left: -120%;
+
+  width: 60%;
+  height: 100%;
+
+  background: linear-gradient(
+    110deg,
+    transparent,
+    rgba(255, 255, 255, 0.35),
+    transparent
+  );
+
+  transform: skewX(-20deg);
+  pointer-events: none;
+}
+
+.korean-theme .portal-card:hover .portal-card-shine {
+  animation: cardShine 0.8s ease;
+}
+
+@keyframes cardShine {
+  from {
+    left: -120%;
+  }
+
+  to {
+    left: 160%;
+  }
+}
+
+/* Top row */
+
+.korean-theme .portal-card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.korean-theme .portal-number {
+  color: #b78b9e;
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 2px;
+}
+
+.korean-theme .portal-arrow {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 31px;
+  height: 31px;
+
+  border-radius: 50%;
+
+  color: #b56a88;
+  background: rgba(231, 177, 197, 0.17);
+
+  transition: transform 0.3s, background 0.3s;
+}
+
+.korean-theme .portal-card:hover .portal-arrow {
+  transform: translate(3px, -3px);
+  background: rgba(231, 177, 197, 0.3);
+}
+
+/* Watermark */
+
+.korean-theme .portal-watermark {
+  position: absolute;
+  right: 15px;
+  top: 48px;
+
+  font-family: "Playfair Display", serif;
+  font-size: 80px;
+  font-weight: 400;
+
+  color: rgba(181, 105, 137, 0.055);
+
+  pointer-events: none;
+}
+
+/* Icons */
+
+.korean-theme .portal-icon {
+  position: relative;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 53px;
+  height: 53px;
+
+  margin-top: 28px;
+
+  border-radius: 18px;
+
+  border: 1px solid rgba(190, 120, 151, 0.16);
+  background: rgba(246, 213, 224, 0.35);
+
+  color: #bb6e8e;
+
+  transition: transform 0.35s, box-shadow 0.35s, background 0.35s;
+}
+
+.korean-theme .portal-card:hover .portal-icon {
+  transform: rotate(-5deg) scale(1.07);
+
+  background: rgba(250, 224, 234, 0.65);
+
+  box-shadow: 0 8px 25px rgba(186, 110, 145, 0.12);
+}
+
+/* Content */
+
+.korean-theme .portal-card-content {
+  position: relative;
+  margin-top: auto;
+  padding-top: 24px;
+}
+
+.korean-theme .portal-card-content h2 {
+  color: #694155;
+
+  font-family: "Playfair Display", serif;
+  font-size: 21px;
+  font-weight: 400;
+  letter-spacing: -0.2px;
+}
+
+.korean-theme .portal-card-content p {
+  margin-top: 9px;
+
+  color: #a17b8e;
+
+  font-family: "DM Sans", sans-serif;
+  font-size: 10px;
+  font-weight: 300;
+  line-height: 1.8;
+}
+
+/* Bottom line */
+
+.korean-theme .portal-bottom-line {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+
+  width: 0;
+  height: 2px;
+
+  background: linear-gradient(
+    90deg,
+    #d28aa7,
+    #f1bdce,
+    #d28aa7
+  );
+
+  transition: width 0.5s ease;
+}
+
+.korean-theme .portal-card:hover .portal-bottom-line {
+  width: 100%;
+}
+
+/* ==========================================
+   CARD COLOR VARIANTS
+========================================== */
+
+.korean-theme .portal-rose .portal-icon {
+  color: #c05d7f;
+  background: rgba(255, 223, 232, 0.45);
+}
+
+.korean-theme .portal-lavender .portal-icon {
+  color: #a18ab7;
+  background: rgba(229, 219, 244, 0.42);
+}
+
+.korean-theme .portal-pearl .portal-icon {
+  color: #b47f8f;
+  background: rgba(255, 243, 238, 0.65);
+}
+
+.korean-theme .portal-gold .portal-icon {
+  color: #b98c57;
+  background: rgba(249, 234, 203, 0.5);
+}
+
+/* ==========================================
+   FOOTER
+========================================== */
+
+.korean-theme .universe-footer {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 14px;
+
+  position: relative;
+
+  margin-top: 65px;
+
+  color: #b08095;
+
+  font-family: "DM Sans", sans-serif;
+  font-size: 9px;
+  font-weight: 500;
+  letter-spacing: 3px;
+  text-align: center;
+}
+
+.korean-theme .footer-heart {
+  color: #c87f9b;
+  font-size: 14px;
+}
+
+/* ==========================================
+   MODAL OVERLAY
+========================================== */
+
+.korean-theme .portal-modal-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 20px;
+
+  background: rgba(103, 58, 78, 0.25);
+
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+
+/* Modal */
+
+.korean-theme .portal-modal {
+  position: relative;
+
+  width: 100%;
+  max-width: 470px;
+
+  padding: 58px 38px 40px;
+
+  overflow: hidden;
+
+  text-align: center;
+
+  border-radius: 28px;
+  border: 1px solid rgba(189, 125, 154, 0.25);
+
+  background: linear-gradient(
+    145deg,
+    #fff9fa 0%,
+    #fcecf1 55%,
+    #f8e0e8 100%
+  );
+
+  box-shadow:
+    0 35px 100px rgba(109, 47, 77, 0.2),
+    inset 0 1px 0 rgba(255, 255, 255, 0.9);
+}
+
+/* Modal flowers */
+
+.korean-theme .modal-flower {
+  position: absolute;
+  color: rgba(192, 112, 147, 0.17);
+  pointer-events: none;
+}
+
+.korean-theme .modal-flower-one {
+  top: -24px;
+  left: -20px;
+  font-size: 100px;
+  transform: rotate(-20deg);
+}
+
+.korean-theme .modal-flower-two {
+  bottom: -25px;
+  right: -15px;
+  font-size: 90px;
+  transform: rotate(25deg);
+}
+
+/* Close button */
+
+.korean-theme .portal-modal-close {
+  position: absolute;
+  top: 17px;
+  right: 17px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 36px;
+  height: 36px;
+
+  border-radius: 50%;
+  border: 1px solid rgba(176, 105, 137, 0.16);
+
+  background: rgba(255, 255, 255, 0.6);
+
+  color: #a86681;
+
+  cursor: pointer;
+
+  transition: background 0.3s, transform 0.3s;
+}
+
+.korean-theme .portal-modal-close:hover {
+  background: #fff;
+  transform: rotate(90deg);
+}
+
+/* Modal content */
+
+.korean-theme .portal-modal-content {
+  position: relative;
+  z-index: 2;
+}
+
+.korean-theme .portal-modal-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 62px;
+  height: 62px;
+
+  margin: 0 auto 24px;
+
+  border-radius: 50%;
+
+  color: #c16f90;
+
+  border: 1px solid rgba(191, 123, 153, 0.2);
+
+  background: rgba(255, 255, 255, 0.55);
+
+  box-shadow: 0 8px 25px rgba(182, 107, 143, 0.1);
+}
+
+.korean-theme .portal-modal .universe-eyebrow {
+  margin-bottom: 14px;
+  font-size: 9px;
+  letter-spacing: 4px;
+}
+
+.korean-theme .portal-modal h2 {
+  color: #714358;
+
+  font-family: "Playfair Display", serif;
+  font-size: 38px;
+  font-weight: 400;
+  line-height: 1.2;
+}
+
+/* Divider */
+
+.korean-theme .modal-divider {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+
+  margin: 22px 0;
+
+  color: #c0809c;
+}
+
+.korean-theme .modal-divider span {
+  width: 45px;
+  height: 1px;
+
+  background: linear-gradient(
+    90deg,
+    transparent,
+    #d8a4b9,
+    transparent
+  );
+}
+
+/* Message */
+
+.korean-theme .portal-modal-message {
+  max-width: 340px;
+  margin: 0 auto;
+
+  color: #936b81;
+
+  font-family: "DM Sans", sans-serif;
+  font-size: 13px;
+  font-weight: 300;
+  line-height: 2.1;
+}
+
+/* Modal button */
+
+.korean-theme .portal-modal-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+
+  margin-top: 32px;
+  padding: 14px 24px;
+
+  border-radius: 50px;
+  border: 1px solid rgba(164, 66, 102, 0.1);
+
+  background: linear-gradient(
+    135deg,
+    #b95f7d,
+    #963b5b
+  );
+
+  color: #fff8fa;
+
+  font-family: "DM Sans", sans-serif;
+  font-size: 11px;
+  letter-spacing: 0.2px;
+
+  cursor: pointer;
+
+  box-shadow: 0 8px 22px rgba(156, 58, 92, 0.18);
+
+  transition: transform 0.3s, box-shadow 0.3s, background 0.3s;
+}
+
+.korean-theme .portal-modal-button:hover {
+  transform: translateY(-2px);
+
+  box-shadow: 0 12px 28px rgba(156, 58, 92, 0.25);
+
+  background: linear-gradient(
+    135deg,
+    #c66e8d,
+    #a34768
+  );
+}
+
+.korean-theme .modal-button-heart {
+  font-size: 16px;
+  line-height: 1;
+}
+
+/* ==========================================
+   RESPONSIVE TABLET
+========================================== */
+
+@media (max-width: 1000px) {
+  .korean-theme .portal-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    max-width: 720px;
+  }
+
+  .korean-theme .portal-card {
+    min-height: 230px;
+  }
+
+  .korean-theme .universe-intro {
+    margin-bottom: 48px;
+  }
+
+  .korean-theme .universe-screen {
+    padding-top: 120px;
+  }
+}
+
+/* ==========================================
+   RESPONSIVE MOBILE
+========================================== */
+
+@media (max-width: 600px) {
+  .universe-screen.korean-theme {
+    padding: 105px 20px 35px;
+  }
+
+  .korean-theme .universe-header {
+    top: 20px;
+    left: 20px;
+    right: 20px;
+  }
+
+  .korean-theme .universe-brand-text {
+    font-size: 7px;
+    letter-spacing: 1.7px;
+  }
+
+  .korean-theme .universe-brand-icon {
+    width: 28px;
+    height: 28px;
+  }
+
+  .korean-theme .universe-back {
+    padding: 9px 12px;
+    gap: 5px;
+    font-size: 10px;
+  }
+
+  .korean-theme .universe-intro {
+    margin-bottom: 35px;
+  }
+
+  .korean-theme .intro-decoration {
+    margin-bottom: 17px;
+  }
+
+  .korean-theme .intro-line {
+    width: 30px;
+  }
+
+  .korean-theme .universe-eyebrow {
+    font-size: 8px;
+    letter-spacing: 3px;
+  }
+
+  .korean-theme .universe-intro h1 {
+    font-size: clamp(43px, 11vw, 64px);
+    letter-spacing: -1.2px;
+  }
+
+  .korean-theme .universe-description {
+    margin-top: 19px;
+    font-size: 11px;
+    line-height: 1.9;
+  }
+
+  .korean-theme .portal-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  .korean-theme .portal-card {
+    min-height: 205px;
+    padding: 18px 15px;
+    border-radius: 19px;
+  }
+
+  .korean-theme .portal-icon {
+    width: 44px;
+    height: 44px;
+    margin-top: 24px;
+    border-radius: 15px;
+  }
+
+  .korean-theme .portal-card-content {
+    padding-top: 20px;
+  }
+
+  .korean-theme .portal-card-content h2 {
+    font-size: 17px;
+  }
+
+  .korean-theme .portal-card-content p {
+    font-size: 9px;
+    line-height: 1.7;
+  }
+
+  .korean-theme .portal-watermark {
+    font-size: 58px;
+    right: 10px;
+  }
+
+  .korean-theme .universe-footer {
+    gap: 8px;
+    margin-top: 42px;
+    font-size: 7px;
+    letter-spacing: 1.7px;
+  }
+
+  .korean-theme .footer-heart {
+    font-size: 11px;
+  }
+
+  .korean-theme .portal-modal {
+    max-width: 420px;
+    padding: 53px 24px 30px;
+    border-radius: 24px;
+  }
+
+  .korean-theme .portal-modal h2 {
+    font-size: 31px;
+  }
+
+  .korean-theme .portal-modal-message {
+    font-size: 12px;
+    line-height: 2;
+  }
+
+  .korean-theme .portal-modal-button {
+    margin-top: 26px;
+    padding: 13px 19px;
+  }
+
+  .korean-theme .corner-flower-left {
+    font-size: 115px;
+    left: -18px;
+    bottom: -25px;
+  }
+
+  .korean-theme .corner-flower-right {
+    font-size: 100px;
+    right: -15px;
+    top: -5px;
+  }
+
+  .korean-theme .cloud-one {
+    right: -100px;
+    top: 12%;
+    transform: scale(0.75);
+  }
+
+  .korean-theme .cloud-two {
+    left: -100px;
+    top: 50%;
+    transform: scale(0.7);
+  }
+
+  .korean-theme .cloud-three {
+    right: -60px;
+    bottom: 10%;
+    transform: scale(0.7);
+  }
+}
+
+/* ==========================================
+   SMALL MOBILE
+========================================== */
+
+@media (max-width: 380px) {
+  .korean-theme .portal-card {
+    min-height: 185px;
+    padding: 15px 12px;
+  }
+
+  .korean-theme .portal-card-content h2 {
+    font-size: 15px;
+  }
+
+  .korean-theme .portal-card-content p {
+    font-size: 8px;
+  }
+
+  .korean-theme .portal-arrow {
+    width: 27px;
+    height: 27px;
+  }
+
+  .korean-theme .universe-back {
+    font-size: 9px;
+    padding: 8px 10px;
+  }
+
+  .korean-theme .universe-intro h1 {
+    font-size: 43px;
+  }
+}
+
+/* ==========================================
+   ACCESSIBILITY / REDUCED MOTION
+========================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .korean-theme *,
+  .korean-theme *::before,
+  .korean-theme *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

@@ -1,0 +1,262 @@
+
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400&display=swap');
+
+* {
+  box-sizing: border-box;
+}
+
+.korean-eyes-page {
+  min-height: 100vh;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  background:
+    radial-gradient(
+      ellipse at 50% 48%,
+      #fffaf8 0%,
+      #fcecef 48%,
+      #f5dce4 100%
+    );
+}
+
+.korean-eyes {
+  width: min(760px, 94vw);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: clamp(15px, 4vw, 48px);
+  padding: 50px 12px;
+}
+
+/* Eye unit */
+
+.eye-unit {
+  position: relative;
+  width: clamp(145px, 30vw, 285px);
+  height: clamp(115px, 19vw, 180px);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* Eyebrows */
+
+.eyebrow {
+  position: absolute;
+  top: 7%;
+  left: 12%;
+  width: 78%;
+  height: 23%;
+  border-top: clamp(5px, .8vw, 8px) solid #49332c;
+  border-radius: 50% 55% 0 0;
+  transform: rotate(-3deg);
+  filter: blur(.6px);
+  opacity: .92;
+}
+
+/* Almond eye */
+
+.eye-shape {
+  position: relative;
+  width: 100%;
+  height: 53%;
+  margin-top: 18%;
+  overflow: hidden;
+  border-radius: 50% 50% 47% 47% / 75% 75% 35% 35%;
+  transform: rotate(-1deg);
+
+  background: #b77c70;
+
+  box-shadow:
+    0 -3px 5px rgba(83, 46, 37, .24),
+    0 5px 9px rgba(104, 60, 53, .15),
+    inset 0 -5px 8px rgba(117, 66, 60, .18);
+}
+
+/* Eye white */
+
+.eye-sclera {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  background:
+    radial-gradient(
+      ellipse at 50% 42%,
+      #fffdf5 0%,
+      #f7eee6 63%,
+      #d8a99d 100%
+    );
+}
+
+/* Iris */
+
+.iris {
+  position: relative;
+  width: 39%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  overflow: hidden;
+
+  background:
+    radial-gradient(
+      circle at 50% 50%,
+      #100906 0%,
+      #100906 24%,
+      #321b12 28%,
+      #56301b 43%,
+      #805033 59%,
+      #a8794d 69%,
+      #55301d 82%,
+      #28150e 100%
+    );
+
+  box-shadow:
+    inset 0 0 8px rgba(0,0,0,.65),
+    0 0 2px rgba(0,0,0,.5);
+}
+
+/* Natural iris fibers */
+
+.iris-texture {
+  position: absolute;
+  inset: 3%;
+  border-radius: 50%;
+
+  background: repeating-conic-gradient(
+    from 5deg,
+    rgba(214, 163, 109, .35) 0deg 1deg,
+    transparent 2deg 6deg,
+    rgba(35, 17, 10, .35) 7deg 8deg,
+    transparent 9deg 13deg
+  );
+
+  opacity: .8;
+}
+
+/* Pupil */
+
+.pupil {
+  position: absolute;
+  width: 43%;
+  height: 43%;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  z-index: 2;
+
+  background:
+    radial-gradient(
+      circle at 35% 30%,
+      #21130e,
+      #080504 70%
+    );
+}
+
+/* Eye reflections */
+
+.reflection {
+  position: absolute;
+  z-index: 3;
+  border-radius: 50%;
+  background: rgba(255,255,255,.96);
+}
+
+.reflection-one {
+  width: 17%;
+  height: 17%;
+  left: 23%;
+  top: 19%;
+  filter: blur(.3px);
+}
+
+.reflection-two {
+  width: 7%;
+  height: 7%;
+  left: 43%;
+  top: 36%;
+}
+
+/* Upper eyelid */
+
+.upper-lid {
+  position: absolute;
+  inset: -3px -2px auto;
+  height: 38%;
+  border-bottom: 2px solid rgba(88, 49, 40, .55);
+  border-radius: 0 0 50% 50%;
+  background: linear-gradient(
+    180deg,
+    rgba(116, 68, 55, .27),
+    rgba(201, 145, 127, .12),
+    transparent
+  );
+  pointer-events: none;
+}
+
+/* Lower eyelid */
+
+.lower-lid {
+  position: absolute;
+  bottom: -4px;
+  left: 7%;
+  width: 86%;
+  height: 24%;
+  border-top: 1px solid rgba(161, 99, 86, .36);
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+/* Upper eyelashes */
+
+.upper-lashes {
+  position: absolute;
+  top: 0;
+  left: 4%;
+  width: 92%;
+  height: 12%;
+  border-top: 3px solid #40271f;
+  border-radius: 50%;
+  filter: blur(.3px);
+}
+
+/* Soft under-eye shadow */
+
+.under-eye {
+  position: absolute;
+  bottom: 8%;
+  left: 14%;
+  width: 72%;
+  height: 9%;
+  border-radius: 50%;
+  background: rgba(172, 112, 108, .10);
+  filter: blur(7px);
+}
+
+/* Natural slight asymmetry */
+
+.left-eye {
+  transform: rotate(-1deg);
+}
+
+.right-eye {
+  transform: rotate(1deg) scaleX(-1);
+}
+
+/* Mobile */
+
+@media (max-width: 480px) {
+  .korean-eyes {
+    gap: 12px;
+  }
+
+  .eye-unit {
+    width: 44vw;
+    height: 115px;
+  }
+}
