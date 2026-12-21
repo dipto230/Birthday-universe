@@ -81,11 +81,7 @@ export default function UniverseScreen({
 
   // Her Journey
   if (showHerJourney) {
-    return (
-      <HerJourneySection
-        onBack={() => setShowHerJourney(false)}
-      />
-    );
+    return <HerJourneySection />;
   }
 
   // Birthday Wish

@@ -19,10 +19,6 @@ type Photo = {
   caption: string;
 };
 
-interface HerJourneySectionProps {
-  onBack: () => void;
-}
-
 const photos: Photo[] = [
   {
     src: "/images/moumita/01.png",
@@ -132,9 +128,7 @@ const wrapIndex = (index: number, length: number) => {
   return (index + length) % length;
 };
 
-export default function HerJourneySection({
-  onBack,
-}: HerJourneySectionProps) {
+export default function HerJourneySection() {
   const [activeIndex, setActiveIndex] = useState(0);
   const [selectedImage, setSelectedImage] = useState<number | null>(null);
 
