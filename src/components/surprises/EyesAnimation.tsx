@@ -1,12 +1,27 @@
 
 import { motion } from "framer-motion";
-import { Sparkles, ArrowDown } from "lucide-react";
+import { Sparkles, ArrowDown, ArrowLeft } from "lucide-react";
 import "./EyesAnimation.css";
 
-export default function EyesAnimation() {
+type EyesAnimationProps = {
+  onBack: () => void;
+};
+
+export default function EyesAnimation({ onBack }: EyesAnimationProps) {
   return (
     <section className="eyes-section">
       <div className="eyes-stars" />
+
+      <motion.button
+        className="eyes-back-button"
+        onClick={onBack}
+        initial={{ opacity: 0, x: -20 }}
+        animate={{ opacity: 1, x: 0 }}
+        transition={{ delay: 0.5 }}
+      >
+        <ArrowLeft size={18} />
+        <span>Back</span>
+      </motion.button>
 
       <motion.div
         className="eyes-content"

@@ -295,3 +295,25 @@
     letter-spacing: 3px;
   }
 }
+.eyes-back-button {
+  position: absolute;
+  top: 25px;
+  left: 25px;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 18px;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: 30px;
+  background: rgba(255, 255, 255, 0.08);
+  color: white;
+  cursor: pointer;
+  backdrop-filter: blur(12px);
+  transition: all 0.3s ease;
+}
+
+.eyes-back-button:hover {
+  background: rgba(255, 255, 255, 0.18);
+  transform: translateX(-4px);
+}
