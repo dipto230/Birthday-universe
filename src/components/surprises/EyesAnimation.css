@@ -1,0 +1,297 @@
+
+.eyes-section {
+  position: relative;
+  width: 100%;
+  min-height: 100vh;
+  padding: 90px 22px 55px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  isolation: isolate;
+  background:
+    radial-gradient(ellipse at 50% 40%, rgba(35, 66, 105, 0.35), transparent 55%),
+    radial-gradient(circle at 15% 15%, rgba(119, 90, 160, 0.13), transparent 30%),
+    linear-gradient(145deg, #080d1a, #03050c 70%);
+  color: #fff;
+  text-align: center;
+}
+
+.eyes-stars {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  opacity: 0.5;
+  background-image:
+    radial-gradient(1px 1px at 10% 20%, white 99%, transparent),
+    radial-gradient(2px 2px at 80% 30%, #8bdfff 99%, transparent),
+    radial-gradient(1px 1px at 40% 70%, white 99%, transparent),
+    radial-gradient(2px 2px at 90% 80%, #d8b5ff 99%, transparent),
+    radial-gradient(1px 1px at 20% 90%, white 99%, transparent);
+  background-size: 180px 180px;
+  animation: starDrift 35s linear infinite;
+}
+
+.eyes-content {
+  width: 100%;
+  max-width: 1000px;
+  position: relative;
+  z-index: 1;
+}
+
+.eyes-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 11px;
+  padding: 10px 18px;
+  border: 1px solid rgba(123, 210, 255, 0.25);
+  border-radius: 50px;
+  background: rgba(91, 163, 220, 0.08);
+  color: #8bdfff;
+  font-size: 10px;
+  letter-spacing: 4px;
+  box-shadow: 0 0 25px rgba(80, 180, 255, 0.08);
+}
+
+.eyes-title {
+  margin: 23px 0 12px;
+  font-family: Georgia, serif;
+  font-size: clamp(43px, 7vw, 76px);
+  font-weight: 400;
+  letter-spacing: 1px;
+  text-shadow: 0 0 35px rgba(117, 202, 255, 0.22);
+}
+
+.eyes-title span {
+  color: #a8dfff;
+  font-size: 0.6em;
+  vertical-align: top;
+}
+
+.eyes-description {
+  color: #aebbd0;
+  font-family: Georgia, serif;
+  font-size: 16px;
+  line-height: 1.9;
+  margin-bottom: 42px;
+}
+
+.eyes-video-container {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 900 / 380;
+  background: #02040a;
+  border: 1px solid rgba(116, 208, 255, 0.4);
+  border-radius: 18px;
+  overflow: hidden;
+  box-shadow:
+    0 0 15px rgba(75, 192, 255, 0.18),
+    0 0 45px rgba(49, 137, 255, 0.13),
+    0 25px 90px rgba(0, 0, 0, 0.5);
+}
+
+.eyes-video {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: contain;
+}
+
+.eyes-top-label {
+  position: absolute;
+  top: 16px;
+  left: 18px;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 9px;
+  letter-spacing: 2px;
+  color: #b6eaff;
+  opacity: 0.85;
+}
+
+.live-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #74e7ff;
+  box-shadow: 0 0 10px #74e7ff;
+  animation: livePulse 1.5s infinite;
+}
+
+.eyes-overlay {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(
+      180deg,
+      rgba(0, 0, 0, 0.16),
+      transparent 15%,
+      transparent 85%,
+      rgba(0, 0, 0, 0.18)
+    ),
+    repeating-linear-gradient(
+      to bottom,
+      transparent 0px,
+      transparent 3px,
+      rgba(100, 200, 255, 0.055) 4px
+    );
+}
+
+.eyes-corner {
+  position: absolute;
+  z-index: 2;
+  width: 27px;
+  height: 27px;
+  border-color: #83ddff;
+  border-style: solid;
+  filter: drop-shadow(0 0 5px #65caff);
+}
+
+.top-left {
+  top: 10px;
+  left: 10px;
+  border-width: 2px 0 0 2px;
+}
+
+.top-right {
+  top: 10px;
+  right: 10px;
+  border-width: 2px 2px 0 0;
+}
+
+.bottom-left {
+  bottom: 10px;
+  left: 10px;
+  border-width: 0 0 2px 2px;
+}
+
+.bottom-right {
+  bottom: 10px;
+  right: 10px;
+  border-width: 0 2px 2px 0;
+}
+
+.eyes-message {
+  margin-top: 38px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+}
+
+.eyes-message p {
+  color: #c8d9ed;
+  font-family: Georgia, serif;
+  font-style: italic;
+  font-size: clamp(15px, 2.5vw, 21px);
+}
+
+.message-line {
+  display: block;
+  width: 45px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, #79cfff);
+}
+
+.message-line:last-child {
+  transform: rotate(180deg);
+}
+
+.eyes-footer {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 12px;
+  margin-top: 22px;
+  color: #a8dcff;
+  font-size: 13px;
+  letter-spacing: 2px;
+}
+
+.eyes-birthday {
+  margin-top: 17px;
+  color: #d9c3ff;
+  font-size: 10px;
+  letter-spacing: 5px;
+}
+
+.eyes-scroll {
+  margin: 35px auto 0;
+  color: #82d9ff;
+  opacity: 0.7;
+}
+
+@keyframes starDrift {
+  from {
+    background-position: 0 0;
+  }
+  to {
+    background-position: 180px 180px;
+  }
+}
+
+@keyframes livePulse {
+  0%, 100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.4;
+    transform: scale(0.7);
+  }
+}
+
+@media (max-width: 600px) {
+  .eyes-section {
+    padding: 75px 15px 40px;
+  }
+
+  .eyes-badge {
+    font-size: 8px;
+    letter-spacing: 2.5px;
+    padding: 9px 13px;
+  }
+
+  .eyes-description {
+    font-size: 13px;
+    margin-bottom: 30px;
+  }
+
+  .eyes-video-container {
+    border-radius: 10px;
+  }
+
+  .eyes-top-label {
+    top: 9px;
+    left: 12px;
+    font-size: 7px;
+  }
+
+  .eyes-corner {
+    width: 18px;
+    height: 18px;
+  }
+
+  .eyes-message {
+    gap: 8px;
+    margin-top: 28px;
+  }
+
+  .message-line {
+    width: 20px;
+  }
+
+  .eyes-footer {
+    font-size: 10px;
+    letter-spacing: 1px;
+  }
+
+  .eyes-birthday {
+    font-size: 9px;
+    letter-spacing: 3px;
+  }
+}

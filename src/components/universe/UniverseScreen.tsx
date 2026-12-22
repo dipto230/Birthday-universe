@@ -1,10 +1,13 @@
 
 import { useState } from "react";
+
 import { motion, AnimatePresence } from "framer-motion";
+
 import {
   Camera,
   Mail,
   Gift,
+  Eye,
   ArrowUpRight,
   X,
   Sparkles,
@@ -12,9 +15,11 @@ import {
 } from "lucide-react";
 
 import "./UniverseScreen.css";
+
 import LetterScreen from "../letter/LetterScreen";
 import BirthdayWishSection from "../../sections/birthday-wish/BirthdayWishSection";
 import HerJourneySection from "../../sections/her-journey/HerJourneySection";
+import EyesAnimation from "../surprises/EyesAnimation";
 
 interface UniverseScreenProps {
   onBack: () => void;
@@ -45,6 +50,14 @@ const portals = [
     number: "03",
     color: "gold",
   },
+  {
+    id: "eyes",
+    title: "Your Eyes",
+    subtitle: "The most beautiful view in my universe",
+    icon: Eye,
+    number: "04",
+    color: "lavender",
+  },
 ];
 
 const portalMessages: Record<string, string> = {
@@ -72,8 +85,12 @@ export default function UniverseScreen({
   onBack,
 }: UniverseScreenProps) {
   const [activePortal, setActivePortal] = useState<string | null>(null);
+
   const [showBirthday, setShowBirthday] = useState(false);
+
   const [showHerJourney, setShowHerJourney] = useState(false);
+
+  const [showEyesAnimation, setShowEyesAnimation] = useState(false);
 
   const selectedPortal = portals.find(
     (portal) => portal.id === activePortal
@@ -89,6 +106,15 @@ export default function UniverseScreen({
     return (
       <BirthdayWishSection
         onBack={() => setShowBirthday(false)}
+      />
+    );
+  }
+
+  // Your Eyes Animation
+  if (showEyesAnimation) {
+    return (
+      <EyesAnimation
+        onBack={() => setShowEyesAnimation(false)}
       />
     );
   }
@@ -253,7 +279,7 @@ export default function UniverseScreen({
         </motion.div>
       </motion.section>
 
-      {/* Three Portals */}
+      {/* Four Portals */}
       <motion.section
         className="portal-grid"
         initial="hidden"
@@ -302,6 +328,8 @@ export default function UniverseScreen({
                   setShowHerJourney(true);
                 } else if (portal.id === "birthday") {
                   setShowBirthday(true);
+                } else if (portal.id === "eyes") {
+                  setShowEyesAnimation(true);
                 } else {
                   setActivePortal(portal.id);
                 }
